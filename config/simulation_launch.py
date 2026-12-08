@@ -3,6 +3,7 @@ import os
 import sys
 import tempfile
 from launch import LaunchDescription, LaunchService
+from launch.actions import ExecuteProcess
 from launch_ros.actions import Node
 
 CONFIG = "/drone_sim/config/ros_gz_bridge.yaml"
@@ -21,6 +22,7 @@ def generate_launch_description():
             output="screen",
             parameters=[{"config_file": bridge.name}],
         ),
+        ExecuteProcess(cmd=["python3", "/drone_sim/config/depth_relay.py"], output="screen"),
     ])
 
 

@@ -77,6 +77,9 @@ services:
     environment:
       - GZ_IP=127.0.0.1
       - DRONE=${DRONE:-huntsman}
+      # config/depth_relay.py: DEPTH_SPECKLE=0 turns the fake stereo errors off (old exact depth)
+      - DEPTH_SPECKLE=${DEPTH_SPECKLE:-0.02}
+      - DEPTH_DELAY_S=${DEPTH_DELAY_S:-0.15}
       - GZ_SIM_RESOURCE_PATH=/drone_sim/models:/drone_sim/worlds:/px4/Tools/simulation/gz/models
     volumes:
       - ./models:/drone_sim/models

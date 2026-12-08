@@ -117,13 +117,15 @@ docker exec drone_ros bash -c "source /opt/ros/jazzy/setup.bash && ros2 topic li
 /oakd/color/image
 /oakd/depth/image
 /oakd/depth/points
+/oakd/depth/points_raw
 ```
 
 | Topic | Type | What |
 |---|---|---|
 | `/oakd/color/image` | `sensor_msgs/Image` | camera, 1280 x 720 |
-| `/oakd/depth/image` | `sensor_msgs/Image` | depth in metres, 640 x 480, sees 0.2 to 19 m |
-| `/oakd/depth/points` | `sensor_msgs/PointCloud2` | the depth image as points |
+| `/oakd/depth/image` | `sensor_msgs/Image` | depth in metres, 640 x 400 at 15 Hz on Widow, sees 0.35 to 19 m |
+| `/oakd/depth/points_raw` | `sensor_msgs/PointCloud2` | the depth image as points, exact |
+| `/oakd/depth/points` | `sensor_msgs/PointCloud2` | `config/depth_relay.py`: the raw cloud 150 ms late, with OAK-D-like noise and 2 % false points at 1 to 2.5 m in the top of the view. `DEPTH_SPECKLE=0` turns the errors off, `DEPTH_DELAY_S` sets the delay |
 | `/lidar/points` | `sensor_msgs/PointCloud2` | 16 beams x 1800 points, in the LiDAR's own frame (Huntsman only) |
 | `/imu` | `sensor_msgs/Imu` | 250 Hz |
 | `/gps` | `sensor_msgs/NavSatFix` | the field sits at UPRM, 18.2110 N 67.1409 W |

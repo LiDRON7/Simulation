@@ -19,13 +19,15 @@
   gz_type_name: "gz.msgs.CameraInfo"
   direction: GZ_TO_ROS
 
-- ros_topic_name: "/oakd/depth/image"
+# depth_relay.py adds the same OAK-D errors to the image the obstacle check reads, then republishes /oakd/depth/image
+- ros_topic_name: "/oakd/depth/image_raw"
   gz_topic_name: "/depth_camera"
   ros_type_name: "sensor_msgs/msg/Image"
   gz_type_name: "gz.msgs.Image"
   direction: GZ_TO_ROS
 
-- ros_topic_name: "/oakd/depth/points"
+# depth_relay.py adds OAK-D latency and false points, then republishes as /oakd/depth/points
+- ros_topic_name: "/oakd/depth/points_raw"
   gz_topic_name: "/depth_camera/points"
   ros_type_name: "sensor_msgs/msg/PointCloud2"
   gz_type_name: "gz.msgs.PointCloudPacked"
